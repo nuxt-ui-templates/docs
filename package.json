@@ -11,19 +11,19 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.158",
-    "@iconify-json/simple-icons": "^1.2.103",
-    "@iconify-json/vscode-icons": "^1.2.100",
+    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "@iconify-json/vscode-icons": "^1.2.101",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.2.1",
-    "@nuxt/ui": "^4.13.0",
-    "@nuxtjs/mcp-toolkit": "^0.24.3",
+    "@nuxt/ui": "^4.13.1",
+    "@nuxtjs/mcp-toolkit": "^0.24.4",
     "@nuxtjs/mdc": "^0.23.4",
     "@takumi-rs/core": "^2.22.1",
     "@vueuse/core": "^14.4.0",
     "nuxt": "^4.7.0",
     "nuxt-llms": "0.3.2",
-    "nuxt-og-image": "^7.0.7",
+    "nuxt-og-image": "^7.2.1",
     "tailwindcss": "^4.3.5",
     "ufo": "^1.6.4",
     "unist-util-visit": "^5.2.0",
@@ -31,11 +31,11 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
-    "nuxt-agent-discovery": "^0.8.2",
+    "nuxt-agent-discovery": "^0.8.3",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.23.0"
 }

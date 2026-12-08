@@ -4,7 +4,7 @@ import { withoutTrailingSlash } from 'ufo'
 
 const route = useRoute()
 const toast = useToast()
-const { copy, copied } = useClipboard()
+const { copy } = useClipboard()
 const site = useSiteConfig()
 
 const routePath = computed(() => withoutTrailingSlash(route.path))
@@ -23,12 +23,6 @@ const items = [
     }
   },
   {
-    label: 'View as Markdown',
-    icon: 'i-simple-icons:markdown',
-    target: '_blank',
-    to: `/raw${routePath.value}.md`
-  },
-  {
     label: 'Open in ChatGPT',
     icon: 'i-simple-icons:openai',
     target: '_blank',
@@ -41,42 +35,27 @@ const items = [
     to: `https://claude.ai/new?q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`
   }
 ]
-
-async function copyPage() {
-  copy(await $fetch<string>(`/raw${routePath.value}.md`))
-}
 </script>
 
 <template>
-  <UFieldGroup>
+  <UDropdownMenu
+    :items="items"
+    :content="{
+      align: 'end',
+      side: 'bottom',
+      sideOffset: 8
+    }"
+    :ui="{
+      content: 'w-48'
+    }"
+  >
     <UButton
-      label="Copy page"
-      :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
+      icon="i-lucide-copy"
+      trailing-icon="i-lucide-chevron-down"
+      size="sm"
       color="neutral"
       variant="outline"
-      :ui="{
-        leadingIcon: [copied && 'text-primary', 'size-3.5']
-      }"
-      @click="copyPage"
+      aria-label="Open copy actions menu"
     />
-    <UDropdownMenu
-      :items="items"
-      :content="{
-        align: 'end',
-        side: 'bottom',
-        sideOffset: 8
-      }"
-      :ui="{
-        content: 'w-48'
-      }"
-    >
-      <UButton
-        icon="i-lucide-chevron-down"
-        size="sm"
-        color="neutral"
-        variant="outline"
-        aria-label="Open copy actions menu"
-      />
-    </UDropdownMenu>
-  </UFieldGroup>
+  </UDropdownMenu>
 </template>

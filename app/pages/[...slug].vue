@@ -73,8 +73,6 @@ const links = computed(() => {
           size="sm"
           v-bind="link"
         />
-
-        <PageHeaderLinks />
       </template>
     </UPageHeader>
 

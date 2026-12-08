@@ -48,6 +48,13 @@ const links = computed(() => {
     })
   }
 
+  links.push({
+    icon: 'i-simple-icons:markdown',
+    label: 'Open as Markdown',
+    to: `/raw${routePath.value}.md`,
+    target: '_blank'
+  })
+
   return [...links, ...(toc?.bottom?.links || [])].filter(Boolean)
 })
 </script>
@@ -63,10 +70,9 @@ const links = computed(() => {
         <UButton
           v-for="(link, index) in page.links"
           :key="index"
+          size="sm"
           v-bind="link"
         />
-
-        <PageHeaderLinks />
       </template>
     </UPageHeader>
 
